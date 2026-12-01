@@ -84,3 +84,12 @@ def select_threshold_for_recall(results, min_recall=0.85):
     ]
 
     return best_result.to_dict()
+
+
+def generate_fine_grained_thresholds():
+    """
+    Generate thresholds from 0.05 to 0.95
+    in increments of 0.01.
+    """
+    return [value / 100 for value in range(5, 96)]
+
