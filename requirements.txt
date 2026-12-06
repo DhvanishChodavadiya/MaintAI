@@ -24,3 +24,4 @@ threadpoolctl==3.8.0
 tzdata==2026.6
 urllib3==2.8.0
 wheel==0.48.0
+xgboost==3.4.1
