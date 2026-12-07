@@ -9,6 +9,7 @@ from sklearn.metrics import (
 )
 
 
+
 def evaluate_thresholds(model, X_test, y_test, thresholds=None):
     """
     Evaluate a trained classification model
@@ -16,14 +17,13 @@ def evaluate_thresholds(model, X_test, y_test, thresholds=None):
     """
 
     if thresholds is None:
-        thresholds = [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+        thresholds = generate_fine_grained_thresholds()
 
     probabilities = model.predict_proba(X_test)[:, 1]
 
     results = []
 
     for threshold in thresholds:
-
         predictions = (
             probabilities >= threshold
         ).astype(int)

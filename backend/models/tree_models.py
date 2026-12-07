@@ -33,7 +33,7 @@ def create_random_forest_model():
     return model_pipeline
 
 
-def create_xgboost_model():
+def create_xgboost_model(scale_pos_weight=1):
     """
     Create a complete XGBoost pipeline.
 
@@ -52,7 +52,7 @@ def create_xgboost_model():
                     learning_rate=0.05,
                     subsample=0.8,
                     colsample_bytree=0.8,
-                    scale_pos_weight=1,
+                    scale_pos_weight=scale_pos_weight,
                     eval_metric="logloss",
                     random_state=42,
                     n_jobs=-1

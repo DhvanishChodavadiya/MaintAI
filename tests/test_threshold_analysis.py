@@ -51,7 +51,7 @@ minimum_recall = 0.85
 
 selected = select_threshold_for_recall(
     results,
-    min_recall=minimum_recall
+    min_recall=minimum_recallcd
 )
 
 print("\nTHRESHOLD SELECTION")
