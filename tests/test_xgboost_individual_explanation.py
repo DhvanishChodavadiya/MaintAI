@@ -12,6 +12,9 @@ from backend.models.tree_models import create_xgboost_model
 from backend.explainability.shap_explainer import (
     generate_shap_text_explanation,
 )
+from backend.explainability.maintenance_recommendations import (
+    generate_maintenance_recommendations,
+)
 
 
 FAILURE_THRESHOLD = 0.12
@@ -105,6 +108,33 @@ def main():
     print("\nHuman-readable Machine Explanation")
     print("-" * 60)
     print(text_explanation)
+
+        # Generate maintenance recommendations.
+    recommendations = generate_maintenance_recommendations(
+        shap_values=machine_shap_values.values,
+        feature_names=feature_names,
+        top_n=3,
+    )
+
+    print("\nMaintenance Recommendations")
+    print("-" * 60)
+
+    for recommendation in recommendations:
+
+        if "message" in recommendation:
+            print(recommendation["message"])
+            continue
+
+        print(f"\nFeature: {recommendation['feature']}")
+        print(
+            f"SHAP Contribution: "
+            f"{recommendation['shap_value']:.2f}"
+        )
+        print(f"Reason: {recommendation['reason']}")
+        print(
+            f"Recommended Action: "
+            f"{recommendation['recommendation']}"
+        )
 
     # Add original transformed feature names to the explanation.
     individual_explanation = shap.Explanation(
